@@ -1,0 +1,47 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user branding preferences and subscription details.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "industry": { "type": "string" },
+        "targetAudience": { "type": "string" },
+        "toneOfVoice": { "type": "string" },
+        "brandingKeywords": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "LinkedInPost": {
+      "title": "LinkedIn Post",
+      "description": "A generated or saved LinkedIn post.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "content": { "type": "string" },
+        "type": { "type": "string", "enum": ["post", "article", "hook", "carousel"] },
+        "industry": { "type": "string" },
+        "hashtags": { "type": "array", "items": { "type": "string" } },
+        "engagementScore": { "type": "number" },
+        "isSaved": { "type": "boolean" },
+        "scheduledAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "content", "type"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile data"
+    },
+    "/posts/{postId}": {
+      "schema": "LinkedInPost",
+      "description": "Collection of generated and saved posts"
+    }
+  }
+}
